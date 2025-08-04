@@ -175,7 +175,6 @@ style: |
 - Release branches are NOT merged back into trunk <!-- element: class="fragment" -->
 - In Git, create tag before deleting to prevent garbage collection <!-- element: class="fragment" -->
 
-
 ---
 
 <!-- _transition: slide -->
@@ -191,10 +190,6 @@ git init
 git checkout -b main
 ```
 
-Press <kbd>ctrl+e</kbd> to run this step and set up our repository.
-
-![SVG diagram](presentation-3.svg) <!-- element: class="fragment" -->
-
 ---
 
 <!-- _transition: fade -->
@@ -209,8 +204,6 @@ echo 'function getUser() { return { name: "User" }; }' > user.js
 git add .
 git commit -m "Initial project setup"
 ```
-
-Press <kbd>ctrl+e</kbd> to execute and set up our project files.
 
 ```mermaid
 gitGraph
@@ -253,8 +246,6 @@ gitGraph
 # Assuming the latest commit is ready for release
 git tag v1.0.0
 ```
-
-Press <kbd>ctrl+e</kbd> to create the release branch and view the commit history.
 
 ```mermaid
 gitGraph
@@ -302,8 +293,6 @@ git add .
 git commit -m "Fix critical auth bug: validate password length"
 ```
 
-Press <kbd>ctrl+e</kbd> to fix the bug on main first.
-
 ```mermaid
 gitGraph
     commit id: "Repository initialized"
@@ -347,8 +336,6 @@ git switch -c release/v1.0 main
 git cherry-pick main
 ```
 
-Press <kbd>ctrl+e</kbd> to cherry-pick the bug fix from main to the release branch.
-
 ---
 
 ```mermaid
@@ -366,6 +353,7 @@ gitGraph
     checkout main
     commit id: "New feature"
 ```
+
 ---
 
 <!-- _transition: fade -->
@@ -384,18 +372,18 @@ git diff release/1.0..main --name-status
 
 ```mermaid
 gitGraph
-  commit id: "Repository initialized"
-  commit id: "Add authentication feature"
-  commit id: "Enhance user profiles with roles" tag: "v1.0.0"
-  branch release/v1.0
-  checkout main
-  commit id: "Add notification..."
+    commit id: "Repository initialized"
+    commit id: "Add authentication feature"
+    commit id: "Enhance user profiles with roles" tag: "v1.0.0"
+    branch release/v1.0
+    checkout main
+    commit id: "Add notification..."
 %%    merge release/v1.0 id: "Enhance user profiles with roles" tag: "v1.0.0"
-  commit id: "Fix critical bug"
-  checkout release/v1.0
-  cherry-pick id: "Fix critical bug" tag: "v1.0.1"
-  checkout main
-  commit id: "New feature"
+    commit id: "Fix critical bug"
+    checkout release/v1.0
+    cherry-pick id: "Fix critical bug" tag: "v1.0.1"
+    checkout main
+    commit id: "New feature"
 ```
 
 ---
@@ -409,22 +397,24 @@ git tag v1.1.0
 ```
 
 ---
+
 ### Initializing the next release branch
 
 ```mermaid
 gitGraph
-  commit id: "Repository initialized"
-  commit id: "Add authentication feature"
-  commit id: "Enhance user profiles with roles" tag: "v1.0.0"
-  branch release/v1.0
-  checkout main
-  commit id: "Add notification..."
-  commit id: "Fix critical bug"
-  checkout release/v1.0
-  cherry-pick id: "Fix critical bug" tag: "v1.0.1"
-  checkout main
-  commit id: "New feature" tag: "v1.1.0"
+    commit id: "Repository initialized"
+    commit id: "Add authentication feature"
+    commit id: "Enhance user profiles with roles" tag: "v1.0.0"
+    branch release/v1.0
+    checkout main
+    commit id: "Add notification..."
+    commit id: "Fix critical bug"
+    checkout release/v1.0
+    cherry-pick id: "Fix critical bug" tag: "v1.0.1"
+    checkout main
+    commit id: "New feature" tag: "v1.1.0"
 ```
+
 ---
 
 ### Delete the old release branch
@@ -434,15 +424,14 @@ gitGraph
 git branch -d release/v1.0
 ```
 
-
 ```mermaid
 gitGraph
-  commit id: "Repository initialized"
-  commit id: "Add authentication feature"
-  commit id: "Enhance user profiles with roles" tag: "v1.0.0"
-  commit id: "Add notification..."
-  commit id: "Fix critical bug"
-  commit id: "New feature" tag: "v1.1.0"
+    commit id: "Repository initialized"
+    commit id: "Add authentication feature"
+    commit id: "Enhance user profiles with roles" tag: "v1.0.0"
+    commit id: "Add notification..."
+    commit id: "Fix critical bug"
+    commit id: "New feature" tag: "v1.1.0"
 ```
 
 ---
@@ -477,6 +466,8 @@ gitGraph
 
 ## Key Takeaways
 
-- This strategy is suitable for products supporting multiple releases, long-term support (LTS) versions, or long release cycles <!-- element: class="fragment" -->
+- This strategy is suitable for products supporting multiple releases, long-term support (LTS) versions, or long release
+  cycles <!-- element: class="fragment" -->
 - Create release branches **just in time** (a few days before release) <!-- element: class="fragment" -->
-- Release branches can be created **retroactively** if needed to cherry-pick bug fixes from the trunk. <!-- element: class="fragment" -->
+- Release branches can be created **retroactively** if needed to cherry-pick bug fixes from the
+  trunk. <!-- element: class="fragment" -->
