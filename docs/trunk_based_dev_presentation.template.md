@@ -26,158 +26,56 @@ style: |
 ---
 
 <!-- _class: intro -->
-<!-- _transition: zoom -->
 
 # Branch for Release in Trunk-Based Development
 
 ---
 
-<!-- _transition: slide -->
-
-## Table of Contents
-
-- What is "Branch for Release"?
-- Who Commits Where?
-- Late Creation of Release Branches
-- Fixing Production Bugs on Trunk
-- Cherry-Pick Direction is Critical
-- Merge Meister Role
-- Patch Releases
-- Release Branch Deletion
-- Key Takeaways
-- Practical Example Walkthrough
-- Q&A
-
----
-
-<!-- _transition: slide -->
 
 ## What is "Branch for Release"?
 
 - **Just-in-time branching** - create release branches a few days before release <!-- element: class="fragment" -->
-- Developers continue committing to trunk at full speed <!-- element: class="fragment" -->
+- **Developers continue** committing to trunk at full speed <!-- element: class="fragment" -->
 - **Release branches are stable** - no continued development work <!-- element: class="fragment" -->
-- Fix bugs on trunk first, then cherry-pick to release branch <!-- element: class="fragment" -->
+- **Fix bugs on trunk first**, then cherry-pick to release branch <!-- element: class="fragment" -->
+- Can retroactively create branches from tags when bugs need fixing <!-- element: class="fragment" -->
+- Delete release branches after they're no longer needed in production <!-- element: class="fragment" -->
 
 ---
 
-<!-- _transition: fade -->
+## Development Workflow
 
-## Who Commits Where?
+- Use feature flags to keep incomplete features off in production <!-- element: class="fragment" -->
+- Keep main branch stable and releasable by integrating and testing frequently <!-- element: class="fragment" -->
+- Automate tests and CI/CD to catch issues early <!-- element: class="fragment" -->
+
+---
+
+## Best Practices & Workflow
 
 <div class="columns">
 <div>
 
-### Developers
-
-- Trunk only receives stable code <!-- element: class="fragment" -->
-- Commit to trunk at full speed <!-- element: class="fragment" -->
-- No slowdown during release <!-- element: class="fragment" -->
-- Fix bugs on trunk first <!-- element: class="fragment" -->
-
-</div>
-<div>
-
-### Release Manager (Merge Meister)
-
-- Creates release branches <!-- element: class="fragment" -->
-- Cherry-picks bug fixes <!-- element: class="fragment" -->
-- Coordinates releases <!-- element: class="fragment" -->
-
-</div>
-</div>
-
----
-
-<!-- _transition: slide -->
-
-## Late Creation of Release Branches
-
-- Can just release a tag on trunk without creating a branch <!-- element: class="fragment" -->
-- Only create branch from release tag when a bug needs fixing <!-- element: class="fragment" -->
-- Branches can be created **retroactively** if needed <!-- element: class="fragment" -->
-- This supports point releases and bug fixes after "release from a tag" <!-- element: class="fragment" -->
-
----
-
-<!-- _class: important -->
-<!-- _transition: zoom -->
-
-## Fixing Production Bugs on Trunk
-
-### The Best Practice:
-
-1. **Reproduce the bug on trunk** <!-- element: class="fragment" -->
-2. **Fix it there with a test** <!-- element: class="fragment" -->
-3. **Verify with tests or QA (no regression)** <!-- element: class="fragment" -->
-4. **Cherry-pick to release branch** <!-- element: class="fragment" -->
-5. **Verify with CI on release branch (regression before final deployment)** <!-- element: class="fragment" -->
-
----
-
-<!-- _transition: slide -->
-
-## Cherry-Pick Direction
-
-### Cherry-picks from trunk to branch ONLY
-
-<div class="columns">
-<div>
-
-- **Never fix bugs on release branch first** <!-- element: class="fragment" -->
-- Risk of forgetting to apply fix to trunk <!-- element: class="fragment" -->
-- Could cause regression in production later <!-- element: class="fragment" -->
-
----
-
-<!-- _transition: slide -->
-
-## Merge Meister Role
-
-<div class="columns">
-<div>
-
-- Single developer or pair responsible for cherry-pick merges <!-- element: class="fragment" -->
-- Part-time activity with clear rules <!-- element: class="fragment" -->
-- Business representative sign-off <!-- element: class="fragment" -->
+### Bug Fixing Process
+1. **Reproduce & fix on trunk first** <!-- element: class="fragment" -->
+2. **Cherry-pick to release branch** <!-- element: class="fragment" -->
+3. **Never fix on release branch first** <!-- element: class="fragment" -->
+4. Tag the release branch for deployment <!-- element: class="fragment" -->
 
 </div>
 <div>
 
-- Some teams use wiki or ticket system to audit changes <!-- element: class="fragment" -->
-- Role may rotate among team members <!-- element: class="fragment" -->
-- Coordinates with development and QA <!-- element: class="fragment" -->
+### Team Organization
+- **Release Manager/Merge Meister** coordinates cherry-picks <!-- element: class="fragment" -->
+- Role can rotate among team members <!-- element: class="fragment" -->
+- Use wiki/tickets to track cherry-picks <!-- element: class="fragment" -->
+- This strategy can support business release signoffs.
 
 </div>
 </div>
 
 ---
 
-<!-- _transition: fade -->
-
-## Patch Releases
-
-- For bugs that need remediation in production <!-- element: class="fragment" -->
-- Cherry-pick bug fix from trunk to release branch <!-- element: class="fragment" -->
-- Create point release from same branch <!-- element: class="fragment" -->
-- Consider using tag instead of branch when possible <!-- element: class="fragment" -->
-- Can retroactively create branch from tag if needed <!-- element: class="fragment" -->
-
----
-
-<!-- _transition: slide -->
-
-## Release Branch Deletion
-
-- Delete release branches after release activity ceases <!-- element: class="fragment" -->
-- Not immediately, but when release is no longer in production <!-- element: class="fragment" -->
-- Usually when succeeding release branches have gone live <!-- element: class="fragment" -->
-- Release branches are NOT merged back into trunk <!-- element: class="fragment" -->
-- In Git, create tag before deleting to prevent garbage collection <!-- element: class="fragment" -->
-
----
-
-<!-- _transition: slide -->
 
 ## Example: Branch for Release in Trunk-Based Development
 
@@ -192,7 +90,6 @@ git checkout -b main
 
 ---
 
-<!-- _transition: fade -->
 
 ## Step 1: Initial Development on Main
 
@@ -205,6 +102,10 @@ git add .
 git commit -m "Initial project setup"
 ```
 
+---
+
+### Step 1: Repository Initialized
+
 ```mermaid
 gitGraph
     commit id: "Repository initialized"
@@ -212,7 +113,6 @@ gitGraph
 
 ---
 
-<!-- _transition: slide -->
 
 ## Step 2: Feature Development on Main
 
@@ -229,6 +129,10 @@ git add .
 git commit -m "Enhance user profiles with roles"
 ```
 
+---
+
+### Step 2: Features Added to Main
+
 ```mermaid
 gitGraph
     commit id: "Repository initialized"
@@ -238,7 +142,6 @@ gitGraph
 
 ---
 
-<!-- _transition: fade -->
 
 ## Step 3: Create tag on main for release
 
@@ -246,6 +149,10 @@ gitGraph
 # Assuming the latest commit is ready for release
 git tag v1.0.0
 ```
+
+---
+
+### Step 3: First Release Tagged
 
 ```mermaid
 gitGraph
@@ -256,7 +163,6 @@ gitGraph
 
 ---
 
-<!-- _transition: slide -->
 
 ## Step 4: Continue Development on Main
 
@@ -271,6 +177,10 @@ git add .
 git commit -m "Add notification system"
 ```
 
+---
+
+### Step 4: New Feature After Release
+
 ```mermaid
 gitGraph
     commit id: "Repository initialized"
@@ -281,7 +191,6 @@ gitGraph
 
 ---
 
-<!-- _transition: fade -->
 
 ## Step 5: Fix a Bug on for release v1.0.0 on Main
 
@@ -293,6 +202,10 @@ git add .
 git commit -m "Fix critical auth bug: validate password length"
 ```
 
+---
+
+### Step 5: Bug Fix on Main
+
 ```mermaid
 gitGraph
     commit id: "Repository initialized"
@@ -302,6 +215,8 @@ gitGraph
     commit id: "Fix critical auth bug: validate password length"
 ```
 
+---
+
 ## Step 6: Continue development on main
 
 ```sh
@@ -310,6 +225,10 @@ echo 'function logout() { console.log("User logged out"); }' >> auth.js
 git add auth.js
 git commit -am "Add logout functionality"
 ```
+
+---
+
+### Step 6: Further Development on Main
 
 ```mermaid
 gitGraph
@@ -323,7 +242,6 @@ gitGraph
 
 ---
 
-<!-- _transition: zoom -->
 
 ## Step 7: Cherry-pick Fix to Release Branch and Tag the Release
 
@@ -337,6 +255,8 @@ git cherry-pick main
 ```
 
 ---
+
+### Step 7: Cherry-pick to Release Branch
 
 ```mermaid
 gitGraph
@@ -356,7 +276,6 @@ gitGraph
 
 ---
 
-<!-- _transition: fade -->
 
 ## Step 8: Continue on Main with New Features
 
@@ -369,6 +288,10 @@ git commit -am "Add logout functionality"
 # Show difference between main and release branch
 git diff release/1.0..main --name-status
 ```
+
+---
+
+### Step 8: Ongoing Development on Main
 
 ```mermaid
 gitGraph
@@ -398,7 +321,7 @@ git tag v1.1.0
 
 ---
 
-### Initializing the next release branch
+### Step 9: Creating Next Release Branch
 
 ```mermaid
 gitGraph
@@ -417,12 +340,16 @@ gitGraph
 
 ---
 
-### Delete the old release branch
+## Step 10: Delete the old release branch
 
 ```sh
 # Delete the old release branch after it is no longer needed
 git branch -d release/v1.0
 ```
+
+---
+
+### Step 10: Cleanup After Old Release
 
 ```mermaid
 gitGraph
@@ -436,7 +363,11 @@ gitGraph
 
 ---
 
-# The cycle continues...
+## The cycle continues...
+
+---
+
+### Ongoing Release Cycle
 
 ```mermaid
 gitGraph
@@ -462,12 +393,9 @@ gitGraph
 ---
 
 <!-- _class: important -->
-<!-- _transition: zoom -->
 
 ## Key Takeaways
 
-- This strategy is suitable for products supporting multiple releases, long-term support (LTS) versions, or long release
-  cycles <!-- element: class="fragment" -->
+- This strategy is suitable for products supporting multiple releases, long-term support (LTS) versions, or long release cycles <!-- element: class="fragment" -->
 - Create release branches **just in time** (a few days before release) <!-- element: class="fragment" -->
-- Release branches can be created **retroactively** if needed to cherry-pick bug fixes from the
-  trunk. <!-- element: class="fragment" -->
+- Release branches can be created **retroactively** if needed to cherry-pick bug fixes from the trunk. <!-- element: class="fragment" -->
